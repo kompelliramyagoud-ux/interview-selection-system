@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+    <h3>Upload Resume(s)</h3>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <label>Job Description:</label><br><br>
+        <textarea name="job_desc" rows="6" cols="80" required></textarea><br><br>
+
+        <label>Select Resume Files:</label><br><br>
+        <input type="file" name="resumes" multiple required><br><br>
+
+        <button type="submit">Analyze</button>
+    </form>
+</div>
+
+{% endblock %}

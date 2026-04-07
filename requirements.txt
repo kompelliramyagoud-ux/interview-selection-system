@@ -1,0 +1,6 @@
+flask
+scikit-learn
+numpy
+PyPDF2
+python-docx
+reportlab

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Selection Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+        .top-rank {
+            border-left: 8px solid green;
+        }
+
+        .not-fit {
+            border-left: 8px solid red;
+        }
+
+        .score {
+            font-size: 18px;
+            margin: 5px 0;
+        }
+
+        .highlight {
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .back-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            padding: 12px;
+            text-align: center;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Resume Ranking Results</h1>
+
+    {% for candidate in rankings %}
+
+        <div class="card 
+            {% if loop.index == 1 %} top-rank {% endif %}
+            {% if candidate.fit == 'Not Fit' %} not-fit {% endif %}
+        ">
+
+            <div class="highlight">
+                Rank {{ loop.index }} - {{ candidate.name }}
+            </div>
+
+            <div class="score">Semantic Match: {{ candidate.semantic }}%</div>
+            <div class="score">Skill Score: {{ candidate.weighted }}%</div>
+            <div class="score">Experience: {{ candidate.experience }} Years</div>
+
+            <div class="score highlight">
+                Final Selection Probability: {{ candidate.probability }}%
+            </div>
+
+            <div class="score">
+                Status: <b>{{ candidate.fit }}</b>
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+    <a href="/" class="back-btn">Go Back</a>
+
+</body>
+</html>

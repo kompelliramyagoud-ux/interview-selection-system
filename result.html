@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+    <h3>Resume Analysis Result</h3>
+
+    <p><strong>Candidate:</strong> {{ name }}</p>
+    <p><strong>Match Score:</strong> {{ match }}%</p>
+    <p><strong>Selection Probability:</strong> {{ probability }}%</p>
+    <p><strong>Experience:</strong> {{ experience }} years</p>
+
+    <h4>Missing Skills:</h4>
+    <ul>
+        {% for skill in missing_skills %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <br>
+    <a href="/download">
+        <button>Download PDF Report</button>
+    </a>
+</div>
+
+{% endblock %}
